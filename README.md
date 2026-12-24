@@ -14,7 +14,7 @@ Why the numbered balls? My most-installed app hosts tambola, India's version of 
 
 <p align="center">
   <a href="https://www.linkedin.com/posts/aditya-gupta-548a421a4_hackathon-winner-ai-activity-7426857005342081024-DBnY"><img src="./assets/win-dataforge.svg" width="405" alt="1st place, DataForge 2026 at E-Summit, IIT Roorkee, with a photo of the trophy. I built the engine that matches one database to another, explains each match, then moves the data."></a>
-  <a href="https://github.com/PECathon-2026/16-404Found/tree/wp/all-in-one/devpilot"><img src="./assets/win-pecathon.svg" width="405" alt="1st place, PECathon 2026, with Team 404Found. DevPilot, a coding agent that can't call its own work done. I wrote the engine."></a>
+  <a href="https://github.com/PECathon-2026/16-404Found/tree/wp/all-in-one/devpilot"><img src="./assets/win-pecathon.svg" width="405" alt="1st place, PECathon 2026 at PECFEST, PEC Chandigarh, with the organisers' announcement for Team 404Found and my certificate. DevPilot, a coding agent that has to prove its work. I wrote the engine."></a>
 </p>
 
 [The DataForge story](https://www.linkedin.com/posts/aditya-gupta-548a421a4_hackathon-winner-ai-activity-7426857005342081024-DBnY) (Team Alphaquant) · [DevPilot's code](https://github.com/PECathon-2026/16-404Found/tree/wp/all-in-one/devpilot) (Team 404Found)
