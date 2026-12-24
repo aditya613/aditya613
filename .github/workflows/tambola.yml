@@ -1,0 +1,28 @@
+name: Tambola
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch: # redraws the board by hand
+
+permissions: {}
+
+jobs:
+  play:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'tambola: call')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # One run at a time. GitHub may drop a queued run, so each run answers every open call.
+    concurrency:
+      group: tambola
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # start from the latest board, not the one this run was queued on
+      - run: python3 tambola/play.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
