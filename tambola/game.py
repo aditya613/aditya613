@@ -2,7 +2,7 @@
 import random
 
 OPENING, PER_TURN = 5, 3
-PRIZES = {"five": "Early five", "top": "Top line", "middle": "Middle line", "bottom": "Bottom line", "house": "Full house"}
+PRIZES = {"five": "First five", "top": "Top row", "middle": "Middle row", "bottom": "Bottom row", "house": "Whole card"}
 
 
 def deal(rng):

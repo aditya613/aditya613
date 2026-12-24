@@ -72,7 +72,7 @@ class Bot(unittest.TestCase):
         done = subprocess.run([sys.executable, "tambola/play.py", *args], cwd=self.repo, env=env, capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
 
-    def issue(self, number, login, minute, title="tambola: call", **extra):
+    def issue(self, number, login, minute, title="Draw three numbers for me", **extra):
         GitHub.issues[number] = {"number": number, "title": title, "user": {"login": login}, "created_at": f"2026-12-25T10:{minute:02}:00Z", "state": "open", **extra}
 
     def live(self):
@@ -81,7 +81,7 @@ class Bot(unittest.TestCase):
 
     def test_answers_every_call_and_nothing_else(self):
         self.issue(1, "ada", 1)
-        self.issue(2, "linus", 1, title='Tambola: call "; rm -rf / $(whoami) <script>')
+        self.issue(2, "linus", 1, title='draw three numbers "; rm -rf / $(whoami) <script>')
         self.issue(3, "ada", 2)  # too soon
         self.issue(4, "grace", 3, title="Love your profile")
         self.issue(5, "grace", 3, pull_request={})
@@ -114,8 +114,8 @@ class Bot(unittest.TestCase):
         self.run_bot()
         _, state, readme = self.live()
         self.assertGreaterEqual(state["game"], 2)
-        self.assertIn("Past full houses: ", readme)
-        self.assertTrue(any("the full house!**" in c[0] for c in GitHub.comments.values()))
+        self.assertIn("Past winners: ", readme)
+        self.assertTrue(any("the whole card!**" in c[0] for c in GitHub.comments.values()))
 
     def test_redraw_by_hand(self):
         self.run_bot(event="workflow_dispatch")

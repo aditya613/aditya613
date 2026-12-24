@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   play:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'tambola: call')
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'Draw three numbers')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # One run at a time. GitHub may drop a queued run, so each run answers every open call.

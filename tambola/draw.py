@@ -80,7 +80,7 @@ def names(logins):
 def board(state, phone=False):
     """The caller's board: all 90 numbers, the last call and who holds each prize."""
     called, last = set(state["called"]), state["last"]
-    s = Sheet(*(600, 1052) if phone else (1200, 600), f"Tambola board, game {state['game']}. {len(called)} of 90 numbers called.")
+    s = Sheet(*(600, 1052) if phone else (1200, 600), f"Live number board, game {state['game']}. {len(called)} of 90 numbers drawn.")
     s.add(f'<rect width="{s.w}" height="{s.h}" rx="26" fill="{PAPER}"/>')
     if phone:
         x0, y0, cw, ch, size, r = 30, 268, 54, 52, 25, 23.5
@@ -89,8 +89,8 @@ def board(state, phone=False):
         x0, y0, cw, ch, size, r = 40, 40, 63, 57.8, 25, 26
         left, right, title, count, label, row, first, step, big = 730, 1156, 104, (730, 148, "start"), 206, 258, 354, 48, 27
     s.text(f"Game {state['game']}", left, title, 76, INK, "bold")
-    s.text(f"{len(called)} of 90 called", count[0], count[1], 28, MUTED, anchor=count[2])
-    who = f"Last call, by @{last['by']}" if last["by"] else "The house opened with"
+    s.text(f"{len(called)} of 90 drawn", count[0], count[1], 28, MUTED, anchor=count[2])
+    who = f"Latest, drawn by @{last['by']}" if last["by"] else "The first five numbers"
     s.text(fit(who, 26, right - left), left, label, 26, INK)
     for i, n in enumerate(last["numbers"]):
         s.ball(n, left + 34 + i * 80, row, 34, new=i)
@@ -105,7 +105,7 @@ def board(state, phone=False):
         s.add(f'<rect x="{left}" y="{y + 14}" width="{right - left}" height="2" fill="{RULE}"/>')
         s.text(name, left, y, big, INK)
         room = right - left - width(name, big) - 24
-        s.text(fit(names(holders), big, room) if holders else "Open", right, y, big, RED if holders else MUTED, anchor="end")
+        s.text(fit(names(holders), big, room) if holders else "Not won yet", right, y, big, RED if holders else MUTED, anchor="end")
     return s.svg()
 
 
@@ -122,7 +122,7 @@ def ticket(login, state):
     """One player's ticket, with every called number covered by a ball."""
     cells, seen, new = state["players"][login]["ticket"], set(state["called"]), state["last"]["numbers"]
     hits, won = len(game.marked(cells, seen)), [k for k, v in state["prizes"].items() if login in v]
-    s = Sheet(1200, 580, f"@{login}'s tambola ticket, game {state['game']}. {hits} of 15 numbers marked.")
+    s = Sheet(1200, 580, f"@{login}'s card, game {state['game']}. {hits} of 15 numbers marked.")
     notch = lambda y: f"M0 26A26 26 0 0 1 26 0H1174A26 26 0 0 1 1200 26V{y - 22}A22 22 0 0 0 1200 {y + 22}V554A26 26 0 0 1 1174 580H26A26 26 0 0 1 0 554V{y + 22}A22 22 0 0 0 0 {y - 22}Z"
     s.add(f'<clipPath id="edge"><path d="{notch(118)}"/></clipPath><g clip-path="url(#edge)"><rect width="1200" height="580" fill="{PAPER}"/><rect width="1200" height="118" fill="{INK}"/>')
     s.add(f'<path d="M34 118H1166" stroke="{PAPER}" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>')

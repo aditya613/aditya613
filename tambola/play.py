@@ -1,4 +1,4 @@
-"""Runs the game on the profile page. The GitHub Action calls this when someone opens a "tambola: call" issue.
+"""Runs the game on the profile page. The GitHub Action calls this when someone opens a "Draw three numbers" issue.
 
     python3 tambola/play.py          answer every open call, oldest first
     python3 tambola/play.py reset    throw the board away and start again
@@ -21,11 +21,11 @@ import game
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT, STATE, TICKETS = HERE.parent, HERE / "state.json", HERE / "tickets"
 REPO = os.environ.get("GITHUB_REPOSITORY", "aditya613/aditya613")
-TITLE, WAIT, BATCH = "tambola: call", 120, 40
+TITLE, WAIT, BATCH = "draw three numbers", 120, 40
 LOGIN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,38}")  # leaves out bots, and anything that could break the page
 SMALL = "(max-width: 600px), (min-width: 768px) and (max-width: 920px)"
-BODY = "Press **Create** and give it about 30 seconds. A bot will deal you a ticket and call three numbers. There's nothing to write here."
-CALL = f"https://github.com/{REPO}/issues/new?" + urllib.parse.urlencode({"title": TITLE, "body": BODY}, quote_via=urllib.parse.quote)
+BODY = "Press **Create** and give it about 30 seconds. A bot will reply with your card and draw three numbers. There's nothing to write here."
+CALL = f"https://github.com/{REPO}/issues/new?" + urllib.parse.urlencode({"title": "Draw three numbers for me", "body": BODY}, quote_via=urllib.parse.quote)
 
 
 def listed(items):
@@ -56,13 +56,13 @@ def open_calls():
 def answer(login, drawn, won, state):
     """What the bot says back."""
     if drawn is None:
-        return "You can call once every two minutes, so this one didn't count. Your ticket is still in play."
-    says = [f"You called **{listed(drawn)}**. Your ticket has {len(game.marked(state['players'][login]['ticket'], state['called']))} of 15 marked."]
+        return "You can draw once every two minutes, so this one didn't count. Your card is still in play."
+    says = [f"You drew **{listed(drawn)}**. Your card has {len(game.marked(state['players'][login]['ticket'], state['called']))} of 15 marked."]
     for prize, who in won.items():
         winners = listed("You" if w == login else link(w) for w in who)
         says.append(f"**{winners} {'win' if who == [login] or len(who) > 1 else 'wins'} the {game.PRIZES[prize].lower()}!**")
     if game.finished(state):
-        says.append(f"That's game {state['game']} finished. The next call starts game {state['game'] + 1}.")
+        says.append(f"That's game {state['game']} finished. The next draw starts game {state['game'] + 1}.")
     return " ".join(says)
 
 
@@ -86,13 +86,13 @@ def play(state, calls, rng):
 def section(state):
     """The part of the README that changes after every call."""
     v, last = state["version"], state["last"]
-    by = f"{link(last['by'])} called" if last["by"] else "The house opened with"
-    lines = [f"**Game {state['game']}.** {by} {listed(last['numbers'])}."]
+    news = f"{link(last['by'])} just drew {listed(last['numbers'])}." if last["by"] else f"The first five are {listed(last['numbers'])}, and every prize is still open."
+    lines = [f"**Game {state['game']}.** {news}"]
     if state["prizes"]:
         lines.append(" ".join(f"{game.PRIZES[k]}: {listed(map(link, who))}." for k, who in state["prizes"].items()))
     if state["houses"]:
-        lines.append("Past full houses: " + listed(link(w) for h in state["houses"][-5:] for w in h["by"]) + ".")
-    alt = f"Live tambola board. Game {state['game']}, {len(state['called'])} of 90 numbers called: {listed(sorted(state['called']))}."
+        lines.append("Past winners: " + listed(link(w) for h in state["houses"][-5:] for w in h["by"]) + ".")
+    alt = f"Live number board. Game {state['game']}, {len(state['called'])} of 90 numbers drawn: {listed(sorted(state['called']))}."
     return (
         f'<a href="{CALL.replace("&", "&amp;")}">\n<picture>\n  <source media="{SMALL}" srcset="./tambola/board-phone.svg?v={v}">\n'
         f'  <img src="./tambola/board.svg?v={v}" width="100%" alt="{alt}">\n</picture>\n</a>\n\n' + "<br>\n".join(lines)
@@ -135,7 +135,7 @@ def publish(message):
 
 def reply(r, commit):
     image = f"https://raw.githubusercontent.com/{REPO}/{commit}/tambola/tickets/{r['login']}.svg"
-    body = f"{r['text']}\n\n<img src=\"{image}\" width=\"100%\" alt=\"Your tambola ticket\">\n\n[Call three more]({CALL}) in two minutes, or go [back to the board](https://github.com/{REPO.split('/')[0]}#play-a-round)."
+    body = f"{r['text']}\n\n<img src=\"{image}\" width=\"100%\" alt=\"Your card\">\n\n[Draw three more]({CALL}) in two minutes, or go [back to the board](https://github.com/{REPO.split('/')[0]}#play-a-round)."
     api("POST", f"/repos/{REPO}/issues/{r['issue']}/comments", {"body": body})
     api("PATCH", f"/repos/{REPO}/issues/{r['issue']}", {"state": "closed", "state_reason": "completed" if r["counted"] else "not_planned"})
 
@@ -150,7 +150,7 @@ def main():
             return print("No open calls.")
         state, replies = play(state, calls, rng)
         save(state, replies)
-        commit = publish("Tambola: " + (listed(dict.fromkeys(r["login"] for r in replies)) + " called" if replies else "redraw the board"))
+        commit = publish(listed(dict.fromkeys(r["login"] for r in replies)) + " drew three numbers" if replies else "Redraw the board")
         if commit:
             break
     else:
