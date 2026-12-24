@@ -40,8 +40,8 @@ You get a card with 15 numbers on it. Press the button, submit the issue it open
 <!-- tambola -->
 <a href="https://github.com/aditya613/aditya613/issues/new?title=Draw%20three%20numbers%20for%20me&amp;body=Press%20%2A%2ACreate%2A%2A%20and%20give%20it%20about%2030%20seconds.%20A%20bot%20will%20reply%20with%20your%20card%20and%20draw%20three%20numbers.%20There%27s%20nothing%20to%20write%20here.">
 <picture>
-  <source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" srcset="./tambola/board-phone.svg?v=1">
-  <img src="./tambola/board.svg?v=1" width="100%" alt="Live number board. Game 1, 5 of 90 numbers drawn: 21, 23, 49, 54 and 86.">
+  <source media="(max-width: 600px), (min-width: 768px) and (max-width: 920px)" srcset="./tambola/board-phone.svg?v=2">
+  <img src="./tambola/board.svg?v=2" width="100%" alt="Live number board. Game 1, 5 of 90 numbers drawn: 21, 23, 49, 54 and 86.">
 </picture>
 </a>
 
